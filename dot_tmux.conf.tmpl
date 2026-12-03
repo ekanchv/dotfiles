@@ -65,9 +65,14 @@ set -g @resurrect-capture-pane-contents 'on'
 set -g @resurrect-strategy-nvim 'nvimsession'
 
 # Extra long-running interactive programs to restore (nvim/vim/etc. are already
-# default). `~claude` matches claude launched with any args; `-> claude --continue`
-# relaunches it so the most recent conversation in that directory is resumed.
-set -g @resurrect-processes 'ssh "~claude->claude --continue"'
+# default). Claude Code: on every save, ~/.tmux/claude-resurrect-ids.sh rewrites
+# each claude pane's command to `claude <flags> --resume <its sessionId>`, so each
+# pane comes back to its OWN conversation (plain `--continue` resumed the newest
+# one in the directory into every pane). `claude->claude *` replays that saved
+# command; no `~`, so only commands that start with `claude` match (not e.g.
+# `nvim ~/.claude/settings.json`).
+set -g @resurrect-processes 'ssh "claude->claude *"'
+set -g @resurrect-hook-post-save-layout '~/.tmux/claude-resurrect-ids.sh'
 
 run '~/.tmux/plugins/tpm/tpm'
 
