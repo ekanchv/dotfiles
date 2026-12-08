@@ -52,3 +52,10 @@ A machine that already provides a tool is left alone where replacing it would be
 downgrade or a conflict: a docker CLI that apt didn't install (a Namespace devbox
 ships its own docker and daemon) skips `docker.io`, and a `go` newer than
 `GO_VERSION` is kept.
+
+To leave steps out, list them in `SKIP_TOOLS` by name (the part after `install_` in
+`lib/headless.sh`). For example, on a work box that doesn't need the proof assistants:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/esh-k/dotfiles/main/setup/install.sh | SKIP_TOOLS="rocq lean" bash -s -- --headless
+```

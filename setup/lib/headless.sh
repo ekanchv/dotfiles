@@ -1,24 +1,34 @@
 # Headless layer: CLI tools, dotfiles, and everything the neovim config needs.
 
+# SKIP_TOOLS="rocq lean" leaves out steps by name (install_<name>), e.g. on a work box.
 install_headless() {
-    install_apt_packages
-    resolve_versions
-    install_chezmoi
-    install_pyenv
-    install_neovim_venv
-    install_neovim
-    install_node
-    install_go
-    install_rust
-    install_tree_sitter
-    install_quarto
-    install_utftex
-    install_lean
-    install_rocq
-    install_bazel
-    install_brew
-    bootstrap_neovim
-    bootstrap_tmux
+    local step
+    for step in \
+        install_apt_packages \
+        resolve_versions \
+        install_chezmoi \
+        install_pyenv \
+        install_neovim_venv \
+        install_neovim \
+        install_node \
+        install_go \
+        install_rust \
+        install_tree_sitter \
+        install_quarto \
+        install_utftex \
+        install_lean \
+        install_rocq \
+        install_bazel \
+        install_brew \
+        bootstrap_neovim \
+        bootstrap_tmux \
+        ; do
+        if [[ " ${SKIP_TOOLS:-} " == *" ${step#install_} "* ]]; then
+            log "${step#install_} (skipped: SKIP_TOOLS)"
+            continue
+        fi
+        "$step"
+    done
 }
 
 install_apt_packages() {
