@@ -115,7 +115,7 @@ if ! shopt -oq posix; then
         . /etc/bash_completion
     fi
 fi
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 # add diff-highlight to path
 export PATH="/usr/share/doc/git/contrib/diff-highlight:$PATH"
@@ -150,4 +150,4 @@ export LD_LIBRARY_PATH="/usr/local/cuda${CUDA_VERSION}/lib64:$LD_LIBRARY_PATH"
 export LIBTORCH_HOME=$HOME/opt/libtorch
 # <<<
 
-. "$HOME/.local/bin/env"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"

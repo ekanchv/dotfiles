@@ -12,7 +12,7 @@ safe and upgrades anything whose pinned version changed.
 
 | Layer | From apt | From upstream releases (`versions.env`) |
 |---|---|---|
-| headless | git (git-core PPA), curl, build tools, cmake (Kitware), ripgrep, fd, fzf, jq, tree, colordiff, ffmpeg, imagemagick, tmux, just, kitty, docker + buildx, opam, clangd | chezmoi + these dotfiles, pyenv + Python, neovim (+ plugins, mason tools, python venv), node, go, tree-sitter CLI, quarto, bazel (bazelisk), rust (rustup), lean (elan), rocq + coqide-server + iris (opam), homebrew, utftex |
+| headless | git (git-core PPA), curl, build tools, cmake (Kitware), ripgrep, fd, fzf, jq, tree, colordiff, ffmpeg, imagemagick, tmux, just, kitty, docker + buildx (unless the machine already provides docker), opam, clangd | chezmoi + these dotfiles, pyenv + Python, neovim (+ plugins, mason tools, python venv), node, go, tree-sitter CLI, quarto, bazel (bazelisk), rust (rustup), lean (elan), rocq + coqide-server + iris (opam), homebrew, utftex |
 | GUI | LaTeX + zathura, clipboard tools | Chrome (amd64 only), Ghostty, JetBrainsMono Nerd Font |
 
 Tools are installed with apt unless Ubuntu's version is too old for the dotfiles
@@ -45,3 +45,10 @@ curl command without `DOTFILES_REF` to switch it back to `main`. Running
 
 In the container test, `DOTFILES_REF=<branch> test/run.sh --headless` applies that
 branch's dotfiles; the `setup/` scripts always come from the local checkout.
+
+## Devboxes and other prebuilt images
+
+A machine that already provides a tool is left alone where replacing it would be a
+downgrade or a conflict: a docker CLI that apt didn't install (a Namespace devbox
+ships its own docker and daemon) skips `docker.io`, and a `go` newer than
+`GO_VERSION` is kept.

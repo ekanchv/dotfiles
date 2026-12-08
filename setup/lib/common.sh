@@ -45,6 +45,16 @@ has_version() {
     command -v "$cmd" >/dev/null 2>&1 && "$cmd" "$flag" 2>&1 | grep -qF "$want"
 }
 
+# True when version $1 >= version $2 (dotted numbers, compared with sort -V).
+version_ge() { [[ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n 1)" == "$2" ]]; }
+
+# True when a docker CLI is on PATH that apt didn't install (e.g. a devbox's own).
+docker_provided() {
+    local docker
+    docker="$(command -v docker 2>/dev/null)" || return 1
+    ! dpkg -S "$(readlink -f "$docker")" >/dev/null 2>&1
+}
+
 # Download a URL into a fresh temp dir and echo the file path.
 fetch() {
     local url="$1" dir
