@@ -19,7 +19,9 @@ init_sudo() {
         SUDO=""
     else
         SUDO="sudo"
-        sudo -v
+        # Passwordless sudo first: `sudo -v` still prompts when any sudoers entry for
+        # the user needs a password (verifypw=all), e.g. a devbox's stock %sudo line.
+        sudo -n true 2>/dev/null || sudo -v
         # Keep the sudo timestamp fresh during long builds (python, tmux).
         while true; do
             sudo -n true
