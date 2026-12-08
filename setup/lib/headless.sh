@@ -26,7 +26,7 @@ install_apt_packages() {
     $SUDO apt-get update
     apt_install software-properties-common ca-certificates gnupg curl wget
     if ! grep -rqs git-core /etc/apt/sources.list.d/; then
-        $SUDO add-apt-repository -y ppa:git-core/ppa
+        add_ppa git-core/ppa
     fi
     if [[ ! -f /etc/apt/sources.list.d/kitware.list ]]; then
         curl -fsSL https://apt.kitware.com/keys/kitware-archive-latest.asc |

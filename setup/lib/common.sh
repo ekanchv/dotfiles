@@ -57,6 +57,21 @@ docker_provided() {
     ! dpkg -S "$(readlink -f "$docker")" >/dev/null 2>&1
 }
 
+# Add a Launchpad PPA ("owner/name") the way add-apt-repository does, without it:
+# its #!/usr/bin/python3 breaks when an image repoints python3 (a devbox uses 3.10,
+# while apt's python bindings are built for the distro python).
+add_ppa() {
+    local owner="${1%/*}" name="${1#*/}" fpr keyring
+    keyring="/usr/share/keyrings/ppa-$owner-$name.gpg"
+    fpr="$(curl -fsSL "https://api.launchpad.net/1.0/~$owner/+archive/ubuntu/$name" |
+        grep -o '"signing_key_fingerprint": *"[0-9A-F]*"' | grep -o '[0-9A-F]\{40\}')" ||
+        die "could not look up the signing key of ppa:$1"
+    curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x$fpr" |
+        gpg --dearmor | $SUDO tee "$keyring" >/dev/null
+    echo "deb [signed-by=$keyring] https://ppa.launchpadcontent.net/$owner/$name/ubuntu $UBUNTU_CODENAME main" |
+        $SUDO tee "/etc/apt/sources.list.d/ppa-$owner-$name.list" >/dev/null
+}
+
 # Download a URL into a fresh temp dir and echo the file path.
 fetch() {
     local url="$1" dir
