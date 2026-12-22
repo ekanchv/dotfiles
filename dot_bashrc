@@ -151,3 +151,8 @@ export LIBTORCH_HOME=$HOME/opt/libtorch
 # <<<
 
 . "$HOME/.local/bin/env"
+
+# Homebrew on Linux (devbox)
+if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+fi
